@@ -1,0 +1,92 @@
+{
+  "name": "project-panel-vscode-extension",
+  "displayName": "Project Panel",
+  "publisher": "andreaswatch",
+  "icon": "icon.png",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:projectPanelView",
+    "onCommand:projectPanel.refresh",
+    "onCommand:projectPanel.runScript",
+    "onCommand:projectPanel.startDebugConfig",
+    "onCommand:projectPanel.npmInstall"
+    ,
+    "onCommand:projectPanel.openInTerminal"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "projectPanelView",
+          "name": "Project Panel"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "projectPanel.refresh",
+        "title": "Refresh Project Panel"
+      },
+      {
+        "command": "projectPanel.runScript",
+        "title": "Run Script"
+      },
+      {
+        "command": "projectPanel.openPackageJson",
+        "title": "Open package.json"
+      },
+      {
+        "command": "projectPanel.openInTerminal",
+        "title": "Open in Terminal"
+      },
+      
+      {
+        "command": "projectPanel.npmInstall",
+        "title": "npm install"
+      },
+      {
+        "command": "projectPanel.startDebugConfig",
+        "title": "Start Debug Configuration"
+      }
+    ]
+    ,
+    "menus": {
+      
+      "view/item/context": [
+        {
+          "command": "projectPanel.openPackageJson",
+          "when": "view == projectPanelView && viewItem == folderWithPkg",
+          "group": "navigation@1"
+        },
+        {
+          "command": "projectPanel.openInTerminal",
+          "when": "view == projectPanelView && (viewItem == folder || viewItem == folderWithPkg)",
+          "group": "navigation@2"
+        },
+        {
+          "command": "projectPanel.npmInstall",
+          "when": "view == projectPanelView && viewItem == folderWithPkg",
+          "group": "navigation@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && npx vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^12.11.7",
+    "@types/vscode": "^1.50.0",
+    "typescript": "^4.0.0"
+  }
+}
